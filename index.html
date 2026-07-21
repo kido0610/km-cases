@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KM AIサポート｜AI時短の実例集</title>
+<style>
+  :root {
+    --paper: #F4F6F9;
+    --card: #FFFFFF;
+    --ink: #1C2A45;
+    --ink-soft: #3B424D;
+    --ink-faint: #7C8699;
+    --accent: #2B54A4;
+    --accent-ink: #1E407D;
+    --accent-wash: #EDF3FB;
+    --line: #D9DFE8;
+    --line-soft: #E7EBF1;
+    --good: #1F8A5B;
+    --shadow: 0 1px 2px rgba(28,42,69,.04), 0 8px 30px rgba(28,42,69,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10151E; --card: #182030; --ink: #E9EDF4; --ink-soft: #A6B0C2;
+      --ink-faint: #737E93; --accent: #5B93DD; --accent-ink: #78A7E6; --accent-wash: #1D2A40;
+      --line: #273349; --line-soft: #202B3E; --good: #46B98C;
+      --shadow: 0 1px 2px rgba(0,0,0,.2), 0 10px 34px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #10151E; --card: #182030; --ink: #E9EDF4; --ink-soft: #A6B0C2;
+    --ink-faint: #737E93; --accent: #5B93DD; --accent-ink: #78A7E6; --accent-wash: #1D2A40;
+    --line: #273349; --line-soft: #202B3E; --good: #46B98C;
+    --shadow: 0 1px 2px rgba(0,0,0,.2), 0 10px 34px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"] {
+    --paper: #F4F6F9; --card: #FFFFFF; --ink: #1C2A45; --ink-soft: #3B424D;
+    --ink-faint: #7C8699; --accent: #2B54A4; --accent-ink: #1E407D; --accent-wash: #EDF3FB;
+    --line: #D9DFE8; --line-soft: #E7EBF1; --good: #1F8A5B;
+    --shadow: 0 1px 2px rgba(28,42,69,.04), 0 8px 30px rgba(28,42,69,.06);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN",
+                 "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased; font-feature-settings: "palt" 1;
+  }
+  .sheet {
+    max-width: 760px; margin: 32px auto; padding: 44px 48px 40px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .sheet::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent); }
+
+  .brand {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 4px 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line-soft);
+  }
+  .brand-name { font-size: 20px; font-weight: 800; letter-spacing: .01em; }
+  .brand-name span { color: var(--accent); }
+  .brand-meta { font-size: 13px; color: var(--ink-faint); letter-spacing: .04em; }
+
+  .eyebrow { margin: 30px 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--accent); text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(23px, 5vw, 32px); line-height: 1.38; font-weight: 800; letter-spacing: .01em; text-wrap: balance; }
+  h1 .u { background: linear-gradient(transparent 62%, var(--accent-wash) 62%); padding: 0 .1em; }
+  .lede { margin: 14px 0 0; max-width: 46ch; color: var(--ink-soft); font-size: 15px; }
+
+  /* hero stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0 4px; }
+  .stat { background: var(--accent-wash); border-radius: 12px; padding: 18px 16px; text-align: center; }
+  .stat .big { font-size: clamp(22px, 4.4vw, 27px); font-weight: 800; color: var(--accent); letter-spacing: .01em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat .lb { font-size: 12px; color: var(--ink-soft); margin-top: 5px; }
+
+  .menu-label { display: flex; align-items: center; gap: 12px; margin: 34px 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--ink-faint); text-transform: uppercase; }
+  .menu-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* task rows */
+  .rows { display: grid; gap: 10px; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto;
+    column-gap: 18px; row-gap: 3px; align-items: center;
+    border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px;
+  }
+  .row .rn { grid-column: 1; grid-row: 1; font-size: 15.5px; font-weight: 800; }
+  .row .rd { grid-column: 1; grid-row: 2; font-size: 12.5px; color: var(--ink-soft); }
+  .row .rd b { color: var(--accent); font-weight: 700; }
+  .row .rv { grid-column: 2; grid-row: 1 / 3; align-self: center; text-align: right; white-space: nowrap; }
+  .row .rv .t { font-size: 18px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .row .rv .m { font-size: 12px; font-weight: 800; color: var(--good); margin-top: 1px; }
+
+  /* industry cards */
+  .inds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ind { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .ind h4 { margin: 0 0 5px; font-size: 13.5px; font-weight: 800; }
+  .ind h4 span { color: var(--accent); }
+  .ind p { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
+
+  /* formula highlight */
+  .formula { margin-top: 16px; padding: 18px 20px; border-radius: 12px; background: var(--accent-wash); border: 1px solid transparent; }
+  .formula .f { font-size: 16px; font-weight: 800; text-align: center; letter-spacing: .01em; }
+  .formula .f b { color: var(--accent); }
+  .formula .note { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-soft); text-align: center; }
+
+  /* CTA */
+  .cta {
+    margin-top: 30px; padding: 22px 24px; border-radius: 14px; background: var(--accent-ink); color: #FFFFFF;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px;
+  }
+  :root[data-theme="dark"] .cta { background: #1D2A40; color: #E9EDF4; }
+  .cta-text strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: .02em; }
+  .cta-text span { font-size: 13px; opacity: .85; }
+  .cta-contact { display: flex; align-items: center; gap: 14px; }
+  .qr-box { background: #fff; padding: 7px; border-radius: 10px; line-height: 0; flex-shrink: 0; }
+  .qr-box img { width: 84px; height: 84px; display: block; }
+  .contact-lines { font-size: 13px; line-height: 1.5; }
+  .contact-lines .r { display: flex; align-items: center; gap: 7px; }
+  .contact-lines .r + .r { margin-top: 6px; }
+  .contact-lines .tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,.16); color: inherit; }
+  .contact-lines a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; word-break: break-all; }
+  .contact-lines .hint { font-size: 11px; opacity: .7; margin-top: 8px; }
+
+  .foot { margin-top: 18px; text-align: center; font-size: 11.5px; color: var(--ink-faint); letter-spacing: .02em; }
+
+  @media (max-width: 560px) {
+    .sheet { margin: 0; border-radius: 0; padding: 30px 20px 28px; border-left: 0; border-right: 0; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 14px 16px; }
+    .stat .lb { margin-top: 0; }
+    .inds { grid-template-columns: 1fr; }
+    .cta { flex-direction: column; align-items: flex-start; padding: 20px; }
+    .cta-contact { flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="sheet">
+  <div class="brand">
+    <div class="brand-name">KM <span>AIサポート</span></div>
+    <div class="brand-meta">AI時短の実例集 ／ 木戸</div>
+  </div>
+
+  <div class="eyebrow">Before → After</div>
+  <h1>AIを使うと、<span class="u">これだけ時間とお金</span>が浮きます。</h1>
+  <p class="lede">
+    難しい話は抜き。どの会社にもある“毎日の作業”が、AIでこう変わります。
+    浮いた時間は、そのまま営業や本業に回せます。
+  </p>
+
+  <div class="stats">
+    <div class="stat"><div class="big">月20〜30<span style="font-size:14px">時間</span></div><div class="lb">まるごと削減できる時間</div></div>
+    <div class="stat"><div class="big">月4〜8<span style="font-size:14px">万円</span></div><div class="lb">人件費に換算した効果</div></div>
+    <div class="stat"><div class="big">≒ 0.5<span style="font-size:14px">人</span></div><div class="lb">パート採用に相当</div></div>
+  </div>
+
+  <div class="menu-label">よくある作業の Before → After</div>
+  <div class="rows">
+    <div class="row">
+      <div class="rn">メール・問い合わせ返信</div>
+      <div class="rd">1日1.5時間 → <b>AIで下書き 40分</b></div>
+      <div class="rv"><div class="t">月17時間</div><div class="m">≈ 月3.4万円分</div></div>
+    </div>
+    <div class="row">
+      <div class="rn">見積書・提案書・資料づくり</div>
+      <div class="rd">1件60分 → <b>雛形＋AIで 20分</b>（月15件）</div>
+      <div class="rv"><div class="t">月10時間</div><div class="m">≈ 月5万円分</div></div>
+    </div>
+    <div class="row">
+      <div class="rn">議事録・打合せメモ</div>
+      <div class="rd">1回45分 → <b>録音をAI要約 5分</b>（週2回）</div>
+      <div class="rv"><div class="t">月6時間</div><div class="m">≈ 月1.2万円分</div></div>
+    </div>
+    <div class="row">
+      <div class="rn">SNS・ブログ・チラシの文章</div>
+      <div class="rd">1本90分 → <b>AIで 20分</b>（週1本）</div>
+      <div class="rv"><div class="t">月5時間</div><div class="m">＋ 集客効果</div></div>
+    </div>
+    <div class="row">
+      <div class="rn">よくある質問の一次対応</div>
+      <div class="rd">1日10件×5分 → <b>FAQ自動応答で半減</b></div>
+      <div class="rv"><div class="t">月8時間</div><div class="m">≈ 月1.6万円分</div></div>
+    </div>
+    <div class="row">
+      <div class="rn">求人原稿・社内マニュアル</div>
+      <div class="rd">1本2時間 → <b>AIで 20分</b></div>
+      <div class="rv"><div class="t">作るたび</div><div class="m">1.5時間 短縮</div></div>
+    </div>
+  </div>
+
+  <div class="menu-label">業種別のイメージ</div>
+  <div class="inds">
+    <div class="ind"><h4><span>■</span> 工務店・建設</h4><p>見積書・作業報告書・お客様への説明文をAI化。社長が現場に集中できる。</p></div>
+    <div class="ind"><h4><span>■</span> 税理士・士業</h4><p>顧客への案内文・記事・チェックリスト作成。繁忙期の負担がぐっと軽く。</p></div>
+    <div class="ind"><h4><span>■</span> 飲食・美容室</h4><p>SNS投稿＋予約対応メッセージ＋求人原稿。時短しながら集客もアップ。</p></div>
+    <div class="ind"><h4><span>■</span> EC・小売</h4><p>商品説明文を1件15分→3分に。100商品なら丸1日以上の短縮。</p></div>
+  </div>
+
+  <div class="formula">
+    <div class="f">削減できる時間 × その人の時給 ＝ <b>浮いたお金 / 月</b></div>
+    <p class="note">社長の時間は時給5,000〜10,000円で計算 → 月10時間浮けば5〜10万円分。<b>月額サポートでも十分おつりが来ます。</b></p>
+  </div>
+
+  <div class="cta">
+    <div class="cta-text">
+      <strong>まずは無料診断で「御社の数字」を出します。</strong>
+      <span>30分の診断で、どの作業がいくら浮くかを具体的にお見せします。</span>
+    </div>
+    <div class="cta-contact">
+      <div class="qr-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEURERH////YdsArAAABoklEQVR42u1bQY7EIAyLtg/gSXy9T+IBSOxAnMBUe5iVdiUfzKGiVU5j2XEMY+PTdZtKVarSX5U2w6ptPa5hdXTssK5X6Zd9vFT6P6UTrcuRWxidO8dtria0iNBa7HGM7vntLi/IbD6Sb0KLDq2ljdA/h0xo0aLV5qsT7PwmtCj7VktG+av6FiFa2xNe4/mQJyRD61hTBEsHPE+zrx+LAq0e+wVU6cG3AtMhJSRzGfUnWjWIoFwGHbeiR3m3KhDGQyyFFo0nvI9G1ePbpJrPYEVoEXlC5xEcPAKNUMcx5AnJlLAGmcCotoXRfFgWWkTzlgeDiDGAYIqg+hZZ30qgchehE/INoUUzHUfUlLGhj1qpk+IW1bzlPuI5Iit54lTCRbDjkKvEuaQVcYu0b6V5x0HkNTbLhBaTEtqRwYNbb+G80GLL4I9bNOAWZmehxTVvbQptL5+BruYtQpexaWVx0i9usTr46Fth46v6FjdaeYumnHfVpITU3Iq+lYOxkifOvoXzLQ9090mX0OLzhHGKHMMyLqcpy6Cct/QXD5Wq9M9KvwHfehen0hbLHQAAAABJRU5ErkJggg==" alt="LINE友だち追加QRコード" />
+      </div>
+      <div class="contact-lines">
+        <div class="r"><span class="tag">LINE</span><a href="https://line.me/ti/p/if1TRKA2T3">友だち追加はこちら</a></div>
+        <div class="r"><span class="tag">MAIL</span><a href="mailto:chocotip2000@icloud.com">chocotip2000@icloud.com</a></div>
+        <div class="hint">QRを読み取り、または上のリンクから</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">※ 数字は一般的な作業量をもとにした目安です。実際の効果は無料診断で算出します。 ／ KM AIサポート・木戸</div>
+</div>
+
+</body>
+</html>
